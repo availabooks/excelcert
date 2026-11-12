@@ -8,7 +8,7 @@ Learning Objectives
 :::
 :::
 
-This chapter is a full practice exam for MO-211. It has six projects covering every MO-211 objective, including the functions *Introduction to Excel* teaches, such as the conditional aggregate functions, XLOOKUP, INDEX and MATCH, and PMT and NPER. Take it once you've worked through chapters 8–14 and can do their Practice tasks without looking anything up. MO-211 also assumes every MO-210 skill, so if it's been a while since you passed MO-210, retake chapter 7 first.
+This chapter is a full practice exam for MO-211. It has six projects covering every MO-211 objective, including the functions *Introduction to Excel* teaches, such as SUMIF, COUNTIF, XLOOKUP, HLOOKUP, WEEKDAY, PMT and NPER. Take it once you've worked through chapters 8–14 and can do their Practice tasks without looking anything up. MO-211 also assumes every MO-210 skill, so if it's been a while since you passed MO-210, retake chapter 7 first.
 
 ## How to take this practice exam
 

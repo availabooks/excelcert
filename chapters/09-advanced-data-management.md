@@ -4,7 +4,7 @@ Learning Objectives
 ::: {.objectives}
 1. Fill cells with Flash Fill and with the Series dialog box's advanced options, and generate random numbers with RANDARRAY.
 2. Create custom number formats with sections, colors, conditions and text.
-3. Configure data validation rules, input messages and error alerts.
+3. Configure data validation lists and custom formula rules, and find invalid data.
 4. Group and ungroup data, insert subtotals, and remove duplicate records.
 5. Create, edit and manage custom conditional formatting rules, including rules that use formulas.
 :::
@@ -141,48 +141,35 @@ Custom formats you create are saved in the workbook and listed at the bottom of 
 
 ## Data validation
 
-**Data validation** controls what people can type in a cell. It can limit entries to numbers in a range, dates in a period, items from a list, or anything a formula approves, and it shows a message or an error when someone tries something else.
+Lesson 9 of *Introduction to Excel* taught data validation: the **Data › Data Validation** dialog box, the **Allow** types on the **Settings** tab (whole number, decimal, list, date, time and text length), the **Input Message** tab, the **Error Alert** tab with its **Stop**, **Warning** and **Information** styles, and **Clear All** to remove a rule. This section adds the details MO-211 tasks use that the lesson didn't show.
 
-Select the cells and choose **Data › Data Validation**. The dialog box has three tabs.
+### List sources and options
 
-### Settings
+For **Allow: List**, the **Source** box takes either the items themselves or a range:
 
-The **Allow** list sets the kind of entry:
+- **Typed items**, separated by commas: `Pending,Approved,Denied`.
+- **A range**: `=$H$2:$H$5`, or a named range such as `=Statuses`. When the list is in a range, changing the range changes the drop-down.
 
-| Allow | Use it to | Example |
-|---|---|---|
-| **Any value** | Remove a restriction (the default) | |
-| **Whole number** | Allow whole numbers in a range | between 1 and 10 |
-| **Decimal** | Allow any number in a range | greater than or equal to 0 |
-| **List** | Allow only items from a list, with a drop-down arrow | `Pending,Approved,Denied` or `=$H$2:$H$5` |
-| **Date** | Allow dates in a range | between 1/1/2027 and 12/31/2027 |
-| **Time** | Allow times in a range | between 8:00 AM and 6:00 PM |
-| **Text length** | Limit the number of characters | equal to 5 |
-| **Custom** | Allow entries that make a formula TRUE | `=COUNTIF($A:$A,A2)=1` (no duplicates) |
+Two check boxes on the Settings tab matter for lists:
 
-For most types, the **Data** list chooses the comparison: *between*, *not between*, *equal to*, *greater than* and so on. Then fill in the values, which can be numbers, cell references or formulas.
+- **In-cell dropdown** shows the arrow that lets people pick an item. Without it, the cell still accepts only list items, but there's nothing to pick from.
+- **Ignore blank** lets the cell be left empty.
 
-For a **List**, type the items in **Source** separated by commas, or select a range. Check **In-cell dropdown** to show the arrow. **Ignore blank** allows the cell to be left empty.
+### Custom rules with formulas
 
-### Input Message
+**Allow: Custom** accepts any entry that makes a formula TRUE. Write the formula for the **first** cell of the selection, with relative references, the same way you would for a conditional formatting rule. Excel adjusts it for the other cells.
 
-The **Input Message** tab shows a note whenever someone selects the cell, such as "Enter the number of nights (1–14)." Type a **Title** and an **Input message**.
+| Rule | Formula, for a selection starting at A2 |
+|---|---|
+| No duplicates in column A | `=COUNTIF($A:$A,A2)=1` |
+| Text that starts with "SKU-" | `=LEFT(A2,4)="SKU-"` |
+| A date on a weekday | `=WEEKDAY(A2,2)<6` |
+| A value no greater than the budget in B2 | `=A2<=B2` |
 
-### Error Alert
-
-The **Error Alert** tab sets what happens when someone types something not allowed. Choose a **Style**:
-
-- **Stop** blocks the entry. The person must retry or cancel.
-- **Warning** asks "Continue?" The person can choose **Yes** to keep the entry.
-- **Information** shows a message, and the entry is kept when the person clicks **OK**.
-
-Type a **Title** and an **Error message** to replace Excel's generic one.
-
-### Finding and removing validation
+### Finding cells with rules and invalid data
 
 - **Data › Data Validation › Circle Invalid Data** circles cells that break their rules, such as values entered before the rule was added. **Clear Validation Circles** removes the circles.
-- **Clear All** in the Data Validation dialog box removes the rules from the selected cells.
-- **Go To Special › Data validation** selects every cell with a rule.
+- **Home › Find & Select › Go To Special › Data validation** selects every cell with a rule.
 
 ::: {.tip}
 Validation tasks often list several details at once: "Allow only whole numbers from 1 to 14 in C2:C50. Display the message *Invalid number of nights* in a stop alert titled *Nights*." Check each tab before clicking **OK**: the rule on **Settings**, and the style, title and message on **Error Alert**.
@@ -359,13 +346,16 @@ To remove rules, use **Delete Rule** here, or **Conditional Formatting › Clear
 5. **Allow only whole numbers from 1 to 14 in the *Nights* column. Display a stop alert titled *Nights* with the message *Enter 1 to 14 nights*.**
    *Expected result:* validation on the Nights cells: Whole number between 1 and 14; Error Alert style Stop, title "Nights", message "Enter 1 to 14 nights".
    *Objective:* Configure data validation.
-6. **Apply a rule that fills the entire row of every *Suite* booking in light green. Apply it to the data rows only.**
+6. **Allow only the entries *Standard*, *Deluxe* and *Suite* in the *Room Type* column, and let users choose them from a list in the cell.**
+   *Expected result:* validation on D2:D21 (Room Type is column D after task 1): Allow List, source `Standard,Deluxe,Suite`, In-cell dropdown on.
+   *Objective:* Configure data validation.
+7. **Apply a rule that fills the entire row of every *Suite* booking in light green. Apply it to the data rows only.**
    *Expected result:* conditional formatting on A2:H21 with formula `=$D2="Suite"` (after task 1, Room Type is column D) and a light green fill.
    *Objective:* Create conditional formatting rules that use formulas.
-7. **Sort the *Bookings* data by *Room Type* and insert subtotals that show the sum of *Total* for each room type.**
+8. **Sort the *Bookings* data by *Room Type* and insert subtotals that show the sum of *Total* for each room type.**
    *Expected result:* data sorted by Room Type; Subtotal at each change in Room Type, Sum, added to Total; outline with grand total.
    *Objective:* Calculate data by inserting subtotals and totals; Group and ungroup data.
-8. **On the *Guests* worksheet, remove records with duplicate email addresses.**
+9. **On the *Guests* worksheet, remove records with duplicate email addresses.**
    *Expected result:* 6 rows removed (Remove Duplicates on the Email column only); 19 records remain.
    *Objective:* Remove duplicate records.
 :::

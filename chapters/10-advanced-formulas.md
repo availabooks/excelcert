@@ -2,16 +2,16 @@
 Learning Objectives
 
 ::: {.objectives}
-1. Write nested logical formulas with IFS, SWITCH and NOT alongside IF, AND and OR.
-2. Find conditional maximums and minimums with MAXIFS and MINIFS.
+1. Write nested logical formulas with IFS and SWITCH alongside IF, AND, OR and NOT.
+2. Sum, count, average and find maximums and minimums with several criteria, using SUMIFS, COUNTIFS, AVERAGEIFS, MAXIFS and MINIFS.
 3. Name values inside a formula with LET.
-4. Look up data in rows with HLOOKUP.
+4. Look up data with INDEX and MATCH, and choose between them, XLOOKUP and HLOOKUP.
 5. Filter data with FILTER and sort it with SORTBY.
-6. Find the day of the week with WEEKDAY and add working days with WORKDAY.
+6. Add working days with WORKDAY, and combine it with WEEKDAY.
 :::
 :::
 
-*Introduction to Excel* taught you most of the functions on MO-211. Lessons 2–5 covered IF, AND and OR, the conditional aggregate functions (SUMIF, COUNTIFS and the rest), XLOOKUP, VLOOKUP, INDEX and MATCH, NOW and TODAY, and PMT and NPER. This chapter adds the functions those lessons didn't cover, and it focuses on the skill MO-211 cares about most: **nesting** functions inside each other to answer a question in one formula.
+*Introduction to Excel* taught you many of the functions on MO-211. Lessons 2–5 covered PMT and NPER; IF, AND, OR and NOT; COUNTIF, SUMIF and AVERAGEIF with one condition; XLOOKUP, VLOOKUP and HLOOKUP; and NOW, TODAY and WEEKDAY. This chapter adds the functions those lessons didn't cover, including the versions of the conditional functions that take several conditions, and INDEX and MATCH. It also focuses on the skill MO-211 cares about most: **nesting** functions inside each other to answer a question in one formula.
 
 ## IFS, SWITCH and nested logic
 
@@ -50,9 +50,9 @@ Two things to remember:
 
 Use **SWITCH** when you're matching one value against a list of exact options. Use **IFS** when each test is a different comparison, like ranges of scores. Without a default, SWITCH returns `#N/A` when nothing matches.
 
-### NOT
+### NOT inside AND and OR
 
-`NOT(logical)` reverses TRUE and FALSE. It's most useful inside AND or OR, to say "and this is *not* the case":
+Lesson 3 introduced `NOT(logical)`, which reverses TRUE and FALSE. On the exam it usually appears inside AND or OR, to say "and this is *not* the case":
 
 ```text
 =IF(AND(D2>=3, NOT(E2="Probation")), "Eligible", "Not eligible")
@@ -83,31 +83,59 @@ Build long formulas a piece at a time. Type the inner part, such as the AND, in 
 The *Perform data analysis* objectives also ask you to "forecast data by using AND, IF and NPER" and to calculate with PMT. Those functions are in Lessons 2 and 3 of *Introduction to Excel*. On the exam they appear in nested formulas, such as `=IF(NPER(B3/12, -B4, B2)<=60, "Within 5 years", "Longer")`.
 :::
 
-## MAXIFS and MINIFS
+## Conditional functions with several criteria
 
-Lesson 4 of *Introduction to Excel* covered SUMIFS, COUNTIFS and AVERAGEIFS. **MAXIFS** and **MINIFS** work the same way, but they return the largest or smallest value that meets the criteria:
+Lesson 4 of *Introduction to Excel* taught COUNTIF, SUMIF and AVERAGEIF, which each check **one** condition. MO-211 adds five functions that check **one or more** conditions. A row counts only when it meets every condition.
+
+| Function | Returns |
+|---|---|
+| **SUMIFS** | The total of the values that meet all the conditions |
+| **COUNTIFS** | How many rows meet all the conditions |
+| **AVERAGEIFS** | The average of the values that meet all the conditions |
+| **MAXIFS** | The largest value that meets all the conditions |
+| **MINIFS** | The smallest value that meets all the conditions |
+
+### The arguments
 
 ```text
+SUMIFS(sum_range, criteria_range1, criteria1, [criteria_range2, criteria2], …)
+AVERAGEIFS(average_range, criteria_range1, criteria1, [criteria_range2, criteria2], …)
 MAXIFS(max_range, criteria_range1, criteria1, [criteria_range2, criteria2], …)
 MINIFS(min_range, criteria_range1, criteria1, [criteria_range2, criteria2], …)
+COUNTIFS(criteria_range1, criteria1, [criteria_range2, criteria2], …)
 ```
 
-Like SUMIFS, the range being measured comes **first**, followed by pairs of criteria ranges and criteria. For a table *Sales* with the columns *Region*, *Rep*, *Product* and *Amount*:
+The range being measured comes **first**, followed by **pairs**: a range to check, then the condition for that range. You can add up to 127 pairs. COUNTIFS has no range to measure, because it only counts, so it starts with the first pair. Every range must be the same size.
+
+For a table *Sales* with the columns *Region*, *Rep*, *Product* and *Amount*:
 
 ```text
+=SUMIFS(Sales[Amount], Sales[Region], "West", Sales[Product], "Kayak")
+=COUNTIFS(Sales[Region], "West", Sales[Amount], ">=1000")
+=AVERAGEIFS(Sales[Amount], Sales[Rep], H2)
 =MAXIFS(Sales[Amount], Sales[Region], "West")
 =MINIFS(Sales[Amount], Sales[Region], "West", Sales[Product], "Kayak")
-=MAXIFS(Sales[Amount], Sales[Region], H2, Sales[Amount], "<"&H3)
 ```
 
-Criteria work the same as in the other -IFS functions:
+The first formula totals the West region's kayak sales. The second counts West sales of 1,000 or more. The third averages the sales of the rep named in H2. A function with one pair, like the third, works just like its -IF version, apart from the order of the arguments.
+
+### Writing criteria
+
+Criteria work the same in all the -IF and -IFS functions:
 
 - **Text or numbers** to match exactly: `"West"`, `500`.
 - **Comparisons** in quotation marks: `">=1000"`, `"<>Closed"`.
 - **A comparison with a cell**, joined with **&**: `">"&H3`.
 - **Wildcards**: `"K*"` (starts with K), `"*kit*"` (contains *kit*), `"?"` (any one character).
 
-If no rows match, MAXIFS and MINIFS return **0**, not an error.
+To set a range of values, such as amounts from 500 to 999, check the **same** column twice:
+
+```text
+=COUNTIFS(Sales[Amount], ">=500", Sales[Amount], "<1000")
+=MAXIFS(Sales[Amount], Sales[Region], H2, Sales[Amount], "<"&H3)
+```
+
+When no rows match, SUMIFS, COUNTIFS, MAXIFS and MINIFS return **0**. AVERAGEIFS returns `#DIV/0!`, because it can't average nothing.
 
 ::: {.tip}
 The order of arguments is the most common mistake. SUMIF and AVERAGEIF put the range being totaled *last*, but SUMIFS, AVERAGEIFS, MAXIFS and MINIFS put it *first*. Excel shows each argument's name in a tooltip as you type, so check it.
@@ -147,31 +175,69 @@ Rules for names:
 Tasks may say "use a function that assigns a name to the calculation result." That means LET. Make sure your formula uses each name in the final calculation.
 :::
 
-## HLOOKUP
+## INDEX and MATCH
 
-**HLOOKUP** is the horizontal version of VLOOKUP. VLOOKUP searches down the first *column* of a range and returns a value from another column. HLOOKUP searches across the first *row* and returns a value from another row.
+Lesson 4 taught three lookup functions: XLOOKUP, VLOOKUP and HLOOKUP. MO-211 adds two more that are usually used together. **MATCH** finds *where* a value is, and **INDEX** returns the value *at* a position.
 
-```text
-HLOOKUP(lookup_value, table_array, row_index_num, [range_lookup])
-```
+### MATCH
 
-| Argument | Meaning |
+`MATCH(lookup_value, lookup_array, [match_type])` returns the **position** of a value in a single row or column: 1 for the first cell, 2 for the second, and so on. It doesn't return the value itself.
+
+| match_type | Finds |
 |---|---|
-| *lookup_value* | The value to find in the first row. |
-| *table_array* | The range to search. Its first row holds the values to search. |
-| *row_index_num* | Which row of the range to return from: 1 is the first row, 2 the second, and so on. |
-| *range_lookup* | **FALSE** for an exact match. **TRUE** (the default) for the closest match below, which needs the first row sorted in ascending order. |
+| **0** | An exact match. Use this almost always. |
+| **1** (the default) | The largest value that's less than or equal to *lookup_value*. The list must be sorted in ascending order. |
+| **-1** | The smallest value that's greater than or equal to *lookup_value*. The list must be sorted in descending order. |
 
-Suppose B1:M1 holds month names (*Jan* to *Dec*), row 2 holds sales, row 3 holds costs and row 4 holds staff counts:
+If B2:B6 holds *Ana*, *Ravi*, *Nora*, *Ken* and *Lina*:
 
 ```text
-=HLOOKUP("Apr", B1:M4, 3, FALSE)      April's costs
-=HLOOKUP(P2, $B$1:$M$4, 2, FALSE)     sales for the month in P2
+=MATCH("Nora", B2:B6, 0)     3, because Nora is the third name
+=MATCH("Zoe", B2:B6, 0)      #N/A, because Zoe isn't in the list
 ```
 
-::: {.note}
-XLOOKUP (Lesson 4) searches rows or columns, defaults to an exact match and doesn't need a row number. In your own work, prefer XLOOKUP: `=XLOOKUP("Apr", B1:M1, B3:M3)`. MO-211 still lists HLOOKUP, though, so a task may require it. Tasks that require a particular function say so, for example "use a function that searches horizontally."
+::: {.caution}
+Leaving out *match_type* means **1**, not an exact match. On unsorted data, `=MATCH("Nora", B2:B6)` can return a wrong position without any error. Always type the 0.
 :::
+
+### INDEX
+
+`INDEX(array, row_num, [column_num])` returns the value at a position in a range. For a single column, give only the row number. For a block of several columns, give both.
+
+```text
+=INDEX(D2:D6, 3)          the third value in D2:D6
+=INDEX(B2:F6, 3, 2)       the value in the third row and second column of B2:F6, which is C4
+```
+
+### INDEX and MATCH together
+
+Put MATCH inside INDEX: MATCH finds the row, and INDEX returns the value in that row of another column.
+
+```text
+=INDEX(Staff[Department], MATCH("Nora", Staff[Name], 0))
+=INDEX(Staff[Salary], MATCH(H2, Staff[ID], 0))
+```
+
+Read the first formula from the inside out: "Find Nora's position in the *Name* column, then return the *Department* in that position."
+
+INDEX and MATCH does the same job as XLOOKUP, and unlike VLOOKUP, it can return a value from a column to the *left* of the column it searches. To look up by both a row and a column, use two MATCHes:
+
+```text
+=INDEX(B2:M5, MATCH("Costs", A2:A5, 0), MATCH("Apr", B1:M1, 0))
+```
+
+This finds the *Costs* row and the *Apr* column, and returns the value where they cross.
+
+### Choosing a lookup function
+
+| Function | Use it when |
+|---|---|
+| **XLOOKUP** | You have a choice. It searches rows or columns, defaults to an exact match and returns from any side. |
+| **INDEX and MATCH** | A task asks for a function that "returns the position of a value" or "returns a value at a position," or you need a row-and-column lookup. |
+| **VLOOKUP** | A task asks for a function that searches the first column of a range. |
+| **HLOOKUP** | A task asks for a function that searches the first *row* of a range, such as months across the top. Its arguments match VLOOKUP's, with *row_index_num* in place of *col_index_num*: `=HLOOKUP("Apr", B1:M4, 3, FALSE)`. |
+
+Tasks that require a particular function describe it this way. When a task names only the result, any function that returns the right value gets credit.
 
 ## FILTER and SORTBY
 
@@ -238,27 +304,9 @@ Dynamic array functions nest well:
 
 The second formula is shorter because SORT sorts by a column number of the filtered result. Use SORTBY when you need to sort by something that isn't in the result.
 
-## WEEKDAY and WORKDAY
+## WORKDAY and WEEKDAY
 
-Lesson 5 of *Introduction to Excel* covered dates, TODAY and NOW. MO-211 adds two functions for working with days of the week.
-
-### WEEKDAY
-
-`WEEKDAY(serial_number, [return_type])` returns a number for the day of the week of a date. *return_type* chooses the numbering:
-
-| return_type | Numbering |
-|---|---|
-| **1** or omitted | Sunday = 1 through Saturday = 7 |
-| **2** | Monday = 1 through Sunday = 7 |
-| **3** | Monday = 0 through Sunday = 6 |
-
-With return_type 2, weekends are 6 and 7, which makes weekend checks simple:
-
-```text
-=IF(WEEKDAY(A2, 2)>5, "Weekend", "Weekday")
-```
-
-To show the day's *name* instead of its number, use a number format (`dddd`, chapter 9) or `=TEXT(A2, "dddd")`.
+Lesson 5 of *Introduction to Excel* covered dates, TODAY, NOW and WEEKDAY. MO-211 adds WORKDAY, and it tests WEEKDAY inside other functions.
 
 ### WORKDAY
 
@@ -276,10 +324,21 @@ The start date itself isn't counted. WORKDAY returns a serial number, so format 
 "Calculate the due date, 15 business days after the order date, excluding the holidays listed on the *Holidays* worksheet" is a WORKDAY task. Use the holiday range as the third argument, with absolute references (or a table reference) so the range doesn't shift when you copy the formula down.
 :::
 
+### WEEKDAY in nested formulas
+
+As a reminder from Lesson 5, `WEEKDAY(serial_number, [return_type])` returns a number for the day of the week. With *return_type* **2**, Monday is 1 and Sunday is 7, so weekends are 6 and 7 and a weekend check is a single comparison:
+
+```text
+=IF(WEEKDAY(A2, 2)>5, "Weekend", "Weekday")
+=IF(WEEKDAY(WORKDAY(A2, 10), 2)=5, "Friday delivery", "")
+```
+
+The second formula finds the date 10 working days after A2 and checks whether it's a Friday.
+
 ## Practice
 
-::: {.simmy-placeholder #ch10-practice covers="MO-211 Create advanced formulas and macros: Perform logical operations in formulas (IF, IFS, SWITCH, AND, OR, NOT, MAXIFS, MINIFS, LET); Look up data by using functions (HLOOKUP); Use advanced date and time functions (WEEKDAY, WORKDAY); Perform data analysis (FILTER, SORTBY)"}
-**Simmy assessment goes here.** Exam-style tasks on IFS, SWITCH, NOT, MAXIFS, MINIFS, LET, HLOOKUP, FILTER, SORTBY, WEEKDAY and WORKDAY, with nesting. When a student misses a task, Simmy builds the AI prompt (the task as worded, what the student did, and the correct result).
+::: {.simmy-placeholder #ch10-practice covers="MO-211 Create advanced formulas and macros: Perform logical operations in formulas (IF, IFS, SWITCH, AND, OR, NOT, SUMIFS, COUNTIFS, AVERAGEIFS, MAXIFS, MINIFS, LET); Look up data by using functions (INDEX, MATCH, HLOOKUP); Use advanced date and time functions (WEEKDAY, WORKDAY); Perform data analysis (FILTER, SORTBY)"}
+**Simmy assessment goes here.** Exam-style tasks on IFS, SWITCH, NOT, SUMIFS, COUNTIFS, AVERAGEIFS, MAXIFS, MINIFS, LET, INDEX, MATCH, HLOOKUP, FILTER, SORTBY, WEEKDAY and WORKDAY, with nesting. When a student misses a task, Simmy builds the AI prompt (the task as worded, what the student did, and the correct result).
 
 **Starting data.** A workbook named *Brightline Staffing* with sheets *Placements*, *Rates* and *Holidays*.
 
@@ -307,6 +366,8 @@ The start date itself isn't counted. WORKDAY returns a serial number, so format 
 
 *Holidays*: a table named *Holidays* with one column, Date: 9/6/2027, 10/11/2027, 11/11/2027, 11/25/2027.
 
+On *Placements*, cell P11 holds the text *Ava Chen*.
+
 **Tasks.**
 
 1. **In H2 of the *Placements* table, add a column named *Rating* that returns "Excellent" for scores of 90 or more, "Good" for 75 to 89, "Fair" for 60 to 74, and "Poor" otherwise. Use a single function without nesting IF.**
@@ -321,19 +382,25 @@ The start date itself isn't counted. WORKDAY returns a serial number, so format 
 4. **In cell Q2, enter a formula that returns the highest score for Hartwell placements. In Q3, return the lowest hours for Contract placements.**
    *Expected result:* Q2 `=MAXIFS(Placements[Score],Placements[Client],"Hartwell")` = 92; Q3 `=MINIFS(Placements[Hours],Placements[Type],"Contract")` = 280.
    *Objective:* MAXIFS(); MINIFS().
-5. **Add a column named *Pay* that looks up the hourly rate for the placement's type on the *Rates* worksheet and multiplies it by the hours. Use a function that searches across the first row of a range.**
+5. **In cell Q7, return the total hours of Contract placements with the client Orchard. In Q8, return how many Temp placements have a score of at least 70. In Q9, return the average score of Kestrel placements with more than 0 hours.**
+   *Expected result:* Q7 `=SUMIFS(Placements[Hours],Placements[Client],"Orchard",Placements[Type],"Contract")` = 700; Q8 `=COUNTIFS(Placements[Type],"Temp",Placements[Score],">=70")` = 3; Q9 `=AVERAGEIFS(Placements[Score],Placements[Client],"Kestrel",Placements[Hours],">0")` = 79.5.
+   *Objective:* Perform logical operations by using SUMIFS(), COUNTIFS(), AVERAGEIFS().
+6. **In cell Q11, return the client of the worker named in cell P11. Use a function that returns the position of a value in a list, inside a function that returns the value at a position.**
+   *Expected result:* Q11 `=INDEX(Placements[Client],MATCH(P11,Placements[Worker],0))` = Kestrel.
+   *Objective:* Look up data by using MATCH(), INDEX().
+7. **Add a column named *Pay* that looks up the hourly rate for the placement's type on the *Rates* worksheet and multiplies it by the hours. Use a function that searches across the first row of a range.**
    *Expected result:* K1 "Pay"; `=HLOOKUP([@Type],Rates!$B$1:$D$3,2,FALSE)*[@Hours]`.
    *Objective:* Look up data by using HLOOKUP().
-6. **In cell Q5, enter a formula that multiplies the total hours of Hartwell placements by 32, then returns that amount minus 10 percent if it is more than 20,000. Assign the name *amt* to the amount within the formula.**
+8. **In cell Q5, enter a formula that multiplies the total hours of Hartwell placements by 32, then returns that amount minus 10 percent if it is more than 20,000. Assign the name *amt* to the amount within the formula.**
    *Expected result:* Q5 `=LET(amt,SUMIFS(Placements[Hours],Placements[Client],"Hartwell")*32,IF(amt>20000,amt*0.9,amt))`; 760 hours × 32 = 24,320, minus 10 percent = 21,888.
    *Objective:* Perform logical operations by using LET().
-7. **In cell S1, enter a formula that returns the names of the workers in Contract placements, sorted from highest score to lowest. Do not include the scores in the result.**
+9. **In cell S1, enter a formula that returns the names of the workers in Contract placements, sorted from highest score to lowest. Do not include the scores in the result.**
    *Expected result:* S1 `=SORTBY(FILTER(Placements[Worker],Placements[Type]="Contract"),FILTER(Placements[Score],Placements[Type]="Contract"),-1)`, spilling Ruby Nakamura, Ana Morales, Maya Torres, Ava Chen, Ken Ito, Zoe Lindqvist.
    *Objective:* Filter data by using FILTER(); Sort data by using SORTBY().
-8. **Add a column named *Ready* that returns the date 10 working days after the start date, skipping the dates in the *Holidays* table.**
+10. **Add a column named *Ready* that returns the date 10 working days after the start date, skipping the dates in the *Holidays* table.**
    *Expected result:* L1 "Ready"; `=WORKDAY([@Start],10,Holidays[Date])`, formatted as a date.
    *Objective:* Calculate dates by using WORKDAY().
-9. **Add a column named *Start Day* that returns 1 for a start on Monday through 7 for a start on Sunday.**
+11. **Add a column named *Start Day* that returns 1 for a start on Monday through 7 for a start on Sunday.**
    *Expected result:* M1 "Start Day" … `=WEEKDAY([@Start],2)`.
    *Objective:* Calculate dates by using WEEKDAY().
 :::

@@ -12,16 +12,18 @@ The book is an add-on to MyEducator's *Introduction to Excel*. Students use it f
 
 **Assume students know Lessons 1–10 of *Introduction to Excel*** and cover only the gaps. Don't reteach what those lessons cover. Treat the rest of that book (Lessons 11–15 and Appendices A–H) as not covered. Lesson titles:
 
-1. Excel Basics
-2. Formulas and Functions (includes PMT and NPER)
-3. Boolean Logic and IF Functions
-4. Conditional and Reference Functions (includes XLOOKUP)
-5. Date, Time, and Text Functions (includes CONCAT and TEXTJOIN)
-6. Charting
-7. Working with Tables
-8. Conditional Formatting
-9. Modeling (does not include Goal Seek or Scenario Manager)
-10. Statistics
+1. Excel Basics (includes AutoFill and the Series dialog box, inserting rows and columns, Format Painter, merge, wrap, indent, orientation, number formats, Freeze Panes, sorting and filtering; print options only point to Appendix A; no cell styles)
+2. Formulas and Functions (relative, absolute and mixed references; SUM, COUNT, COUNTA, AVERAGE, MAX, MIN; PMT, RATE, NPER, EFFECT; no COUNTBLANK)
+3. Boolean Logic and IF Functions (AND, OR, NOT, IF, nested IF)
+4. Conditional and Reference Functions (COUNTIF, SUMIF and AVERAGEIF with one condition only; XLOOKUP, VLOOKUP, HLOOKUP; no -IFS functions, INDEX or MATCH)
+5. Date, Time, and Text Functions (TODAY, NOW, DAY, MONTH, YEAR, WEEKDAY, WEEKNUM, HOUR, MINUTE, SECOND; LEN, SEARCH, LEFT, MID, RIGHT, UPPER, LOWER, PROPER, CONCAT, SUBSTITUTE; no TEXTJOIN)
+6. Charting (column, bar, stacked column, pie and line charts; chart elements, titles, legends, data labels, Quick Layout)
+7. Working with Tables (creating tables, filters, total row, structured references)
+8. Conditional Formatting (built-in rules, data bars, color scales, icon sets, editing and clearing rules; no formula rules)
+9. Modeling (references across worksheets; data validation: Allow types, input messages, Stop/Warning/Information alerts, removing rules; no Goal Seek or Scenario Manager)
+10. Statistics (STDEV.S, STDEV.P, CONFIDENCE.NORM, CORREL, FORECAST)
+
+These notes were checked against the book's DocBook export of 2026-08-06. Check that export, not memory, before saying a lesson covers a skill.
 
 Chapters 1–7 prepare students for MO-210, and chapters 8–15 for MO-211. Chapters 7 and 15 are full practice exams.
 

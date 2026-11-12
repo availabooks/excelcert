@@ -5,11 +5,12 @@ Learning Objectives
 1. Apply table styles and style options, insert and configure a total row, resize a table, and convert a table to a range.
 2. Add and remove table rows and columns, filter records, and sort by multiple columns.
 3. Write and read structured references in formulas.
-4. Sort data with SORT and get unique values with UNIQUE.
+4. Count empty cells with COUNTBLANK and join text with TEXTJOIN.
+5. Sort data with SORT and get unique values with UNIQUE.
 :::
 :::
 
-Lesson 7 of *Introduction to Excel* showed you how to turn a range into a table and why tables make data easier to work with. MO-210 tests the details: every table style option, the total row's functions, resizing and converting tables, multi-level sorts, and the **structured references** that formulas use to refer to tables. It also tests two dynamic array functions, SORT and UNIQUE, that sort and summarize data with a formula. This chapter covers all of them.
+Lesson 7 of *Introduction to Excel* showed you how to turn a range into a table and why tables make data easier to work with. MO-210 tests the details: every table style option, the total row's functions, resizing and converting tables, multi-level sorts, and the **structured references** that formulas use to refer to tables. It also tests two functions that round out ones you already know, COUNTBLANK and TEXTJOIN, and two dynamic array functions, SORT and UNIQUE, that sort and summarize data with a formula. This chapter covers all of them.
 
 ## Table options
 
@@ -148,6 +149,58 @@ A formula outside the table uses the table's name. These formulas keep working a
 "Use structured references" or "refer to the table and column by name" in a task means the formula must use a reference like `Orders[Qty]`, not `C2:C40`. If you click the table's cells while building the formula, Excel writes the structured reference for you. If you type `C2:C40`, the formula gives the same answer but won't get credit.
 :::
 
+## COUNTBLANK and TEXTJOIN
+
+MO-210 lists two more functions that *Introduction to Excel* didn't teach. Each one finishes a family you already know.
+
+### COUNTBLANK
+
+Lesson 2 taught **COUNT**, which counts cells that hold numbers, and **COUNTA**, which counts cells that aren't empty. **COUNTBLANK** counts the cells that *are* empty:
+
+```text
+=COUNTBLANK(F4:F17)
+=COUNTBLANK(Orders[Ship Date])
+```
+
+| The cell holds | COUNT | COUNTA | COUNTBLANK |
+|---|---|---|---|
+| A number, including 0 | counted | counted | not counted |
+| Text | not counted | counted | not counted |
+| Nothing | not counted | not counted | counted |
+| A formula that returns empty text (`""`) | not counted | counted | counted |
+
+For any range, COUNTA plus COUNTBLANK equals the number of cells, except for cells with formulas that return `""`, which both functions count.
+
+::: {.tip}
+"Count the orders that have not shipped" with an empty *Ship Date* column for unshipped orders is a COUNTBLANK task. A zero isn't blank, so COUNTBLANK won't count a cell that shows 0.
+:::
+
+### TEXTJOIN
+
+Lesson 5 taught **CONCAT**, which joins text: `=CONCAT(B2," ",C2)`. When you join many values with the same separator between them, **TEXTJOIN** is shorter:
+
+```text
+TEXTJOIN(delimiter, ignore_empty, text1, [text2], …)
+```
+
+| Argument | Meaning |
+|---|---|
+| *delimiter* | The text to put between the values, such as `", "` or `" "`. |
+| *ignore_empty* | **TRUE** skips empty cells, so you don't get two separators in a row. **FALSE** includes them. |
+| *text1*, … | The values to join: cells, ranges or text. |
+
+```text
+=TEXTJOIN(" ", TRUE, B2, C2, D2)           first, middle and last name, skipping a blank middle name
+=TEXTJOIN(", ", TRUE, Staff[Name])         every name in the column, separated by commas
+=TEXTJOIN("-", FALSE, "SKU", A2, B2)       SKU-104-Blue, when A2 is 104 and B2 is Blue
+```
+
+Unlike CONCAT, TEXTJOIN puts the delimiter in for you and can take a whole range, so `=TEXTJOIN(", ", TRUE, A2:A10)` joins nine cells with one argument.
+
+::: {.tip}
+"Combine the city, state and ZIP code, separated by commas, and don't leave extra commas when a value is missing" describes TEXTJOIN with *ignore_empty* set to TRUE.
+:::
+
 ## SORT and UNIQUE
 
 SORT and UNIQUE are **dynamic array** functions, like SEQUENCE in chapter 4. Each one returns a whole list of results that spills into the cells below and beside the formula. The source data doesn't change. The formula shows a sorted or de-duplicated copy that updates whenever the source changes.
@@ -201,8 +254,8 @@ Dynamic array functions can't spill inside an Excel table. Put SORT, UNIQUE and 
 
 ## Practice
 
-::: {.simmy-placeholder #ch05-practice covers="MO-210 Manage tables and table data: Create and format tables; Modify tables; Filter and sort table data. Perform operations by using formulas and functions: Use structured references in formulas; SORT(); UNIQUE()"}
-**Simmy assessment goes here.** Exam-style tasks on table style options, the total row, resizing and converting tables, filtering, multi-level sorting, structured references, SORT and UNIQUE. When a student misses a task, Simmy builds the AI prompt (the task as worded, what the student did, and the correct result).
+::: {.simmy-placeholder #ch05-practice covers="MO-210 Manage tables and table data: Create and format tables; Modify tables; Filter and sort table data. Perform operations by using formulas and functions: Use structured references in formulas; Count cells by using functions (COUNTBLANK); Format and modify text by using functions (TEXTJOIN); SORT(); UNIQUE()"}
+**Simmy assessment goes here.** Exam-style tasks on table style options, the total row, resizing and converting tables, filtering, multi-level sorting, structured references, COUNTBLANK, TEXTJOIN, SORT and UNIQUE. When a student misses a task, Simmy builds the AI prompt (the task as worded, what the student did, and the correct result).
 
 **Starting data.** A workbook named *Lakeshore Bike Rentals* with two sheets.
 
@@ -231,7 +284,15 @@ Dynamic array functions can't spill inside an Excel table. Put SORT, UNIQUE and 
 | R-1019 | 6/11/2027 | Station | E-bike | 4 | 22 |
 | R-1020 | 6/11/2027 | Park | Cruiser | 5 | 12 |
 
-*Archive*: a plain range A1:D6 formatted as a table named *OldRates* (columns Bike Type, Rate 2025, Rate 2026, Notes).
+*Archive*: a table named *OldRates* in A1:D6:
+
+| Bike Type | Rate 2025 | Rate 2026 | Notes |
+|---|---|---|---|
+| Cruiser | 10 | 11 | |
+| Mountain | 13 | 14 | Helmet included |
+| E-bike | 20 | 21 | |
+| Tandem | 16 | 17 | Two riders |
+| Kids | 6 | 7 | |
 
 **Tasks.**
 
@@ -256,7 +317,13 @@ Dynamic array functions can't spill inside an Excel table. Put SORT, UNIQUE and 
 7. **In cell I1 of the *Rentals* worksheet, enter a formula that returns each location once, in alphabetical order.**
    *Expected result:* I1 = `=SORT(UNIQUE(Rentals[Location]))`, spilling Park, Pier, Station.
    *Objective:* SORT(); UNIQUE().
-8. **Convert the table on the *Archive* worksheet to a normal range. Keep its formatting.**
+8. **In cell I5 of the *Rentals* worksheet, enter a formula that returns one line of text listing each bike type once, in alphabetical order, separated by a comma and a space.**
+   *Expected result:* I5 = `=TEXTJOIN(", ",TRUE,SORT(UNIQUE(Rentals[Bike Type])))`, showing "Cruiser, E-bike, Mountain, Tandem".
+   *Objective:* Format and modify text by using TEXTJOIN().
+9. **In cell F1 of the *Archive* worksheet, enter a formula that counts the bike types that have no notes.**
+   *Expected result:* F1 = `=COUNTBLANK(OldRates[Notes])` (or `=COUNTBLANK(D2:D6)`) = 3.
+   *Objective:* Count cells by using COUNTBLANK().
+10. **Convert the table on the *Archive* worksheet to a normal range. Keep its formatting.**
    *Expected result:* OldRates is no longer a table; cell formatting kept.
    *Objective:* Convert tables to cell ranges.
 :::

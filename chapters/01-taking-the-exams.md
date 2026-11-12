@@ -123,7 +123,7 @@ The tables below list every objective on each exam, grouped by the exam's object
 | Adjust row height and column width | Lesson 1 |
 | Manage the Quick Access Toolbar | Chapter 2 |
 | Display and modify worksheets in different views; change window views | Chapter 2 |
-| Freeze worksheet rows and columns | Chapter 2 |
+| Freeze worksheet rows and columns | Lesson 1; Chapter 2 |
 | Modify built-in workbook properties; display formulas | Chapter 2 |
 | Set a print area; configure print settings | Chapter 3 |
 | Save and export workbooks in other file formats | Chapter 3 |
@@ -136,7 +136,7 @@ The tables below list every objective on each exam, grouped by the exam's object
 |---|---|
 | Paste data by using special paste options | Chapter 4 |
 | Fill cells by using Auto Fill | Lesson 1; Chapter 4 |
-| Insert and delete multiple columns, rows and cells | Chapter 4 |
+| Insert and delete multiple columns, rows and cells | Lesson 1; Chapter 4 |
 | Generate numeric data with RANDBETWEEN and SEQUENCE | Chapter 4 |
 | Merge cells; modify alignment, orientation and indentation; wrap text | Lesson 1; Chapter 4 |
 | Format cells with Format Painter; apply number formats, Format Cells options and cell styles; clear formatting | Lesson 1; Chapter 4 |
@@ -160,10 +160,12 @@ The tables below list every objective on each exam, grouped by the exam's object
 |---|---|
 | Insert relative, absolute and mixed references | Lesson 2 |
 | Use structured references in formulas | Lesson 7; Chapter 5 |
-| AVERAGE, MAX, MIN, SUM, COUNT, COUNTA, COUNTBLANK | Lessons 2 and 4 |
+| AVERAGE, MAX, MIN, SUM, COUNT, COUNTA | Lesson 2 |
+| COUNTBLANK | Chapter 5 |
 | Conditional operations with IF | Lesson 3 |
 | Sort data with SORT; get unique values with UNIQUE | Chapter 5 |
-| Format text with LEFT, RIGHT, MID, UPPER, LOWER, LEN, CONCAT, TEXTJOIN | Lesson 5 |
+| Format text with LEFT, RIGHT, MID, UPPER, LOWER, LEN, CONCAT | Lesson 5 |
+| Format text with TEXTJOIN | Chapter 5 |
 
 **Manage charts**
 
@@ -194,7 +196,7 @@ The tables below list every objective on each exam, grouped by the exam's object
 | Fill cells with Flash Fill and advanced Fill Series options | Chapter 9 |
 | Generate numeric data with RANDARRAY | Chapter 9 |
 | Create custom number formats | Chapter 9 |
-| Configure data validation | Chapter 9 |
+| Configure data validation | Lesson 9; Chapter 9 |
 | Group and ungroup data; insert subtotals and totals | Chapter 9 |
 | Remove duplicate records | Chapter 9 |
 | Create custom conditional formatting rules, including rules that use formulas; manage rules | Lesson 8; Chapter 9 |
@@ -205,12 +207,12 @@ The tables below list every objective on each exam, grouped by the exam's object
 |---|---|
 | Nested logical functions: IF, AND, OR, NOT | Lesson 3; Chapter 10 |
 | IFS, SWITCH, LET | Chapter 10 |
-| SUMIF, AVERAGEIF, COUNTIF, SUMIFS, AVERAGEIFS, COUNTIFS | Lesson 4 |
-| MAXIFS, MINIFS | Chapter 10 |
-| XLOOKUP, VLOOKUP, MATCH, INDEX | Lesson 4 |
-| HLOOKUP | Chapter 10 |
-| NOW, TODAY | Lesson 5 |
-| WEEKDAY, WORKDAY | Chapter 10 |
+| SUMIF, AVERAGEIF, COUNTIF | Lesson 4 |
+| SUMIFS, AVERAGEIFS, COUNTIFS, MAXIFS, MINIFS | Chapter 10 |
+| XLOOKUP, VLOOKUP, HLOOKUP | Lesson 4 |
+| MATCH, INDEX | Chapter 10 |
+| NOW, TODAY, WEEKDAY | Lesson 5 |
+| WORKDAY | Chapter 10 |
 | Summarize data from multiple ranges with Consolidate | Chapter 11 |
 | What-if analysis with Goal Seek and Scenario Manager | Chapter 11 |
 | Forecast data with AND, IF and NPER; calculate with PMT | Lessons 2 and 3 |
