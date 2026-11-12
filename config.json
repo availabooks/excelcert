@@ -1,0 +1,20 @@
+{
+  "title": "Excel Certification Exam Prep",
+  "authors": [
+    "Gove Allen"
+  ],
+  "appSlug": "excelcert",
+  "pagesProjectName": "book-excelcert",
+  "cloudflareAccountId": "0bfdb544606ce71a8c67be03fabd48ee",
+  "versions": {
+    "default": {
+      "chapters": [
+        {
+          "id": "coming-soon",
+          "title": "Coming Soon",
+          "filename": "1.html"
+        }
+      ]
+    }
+  }
+}
