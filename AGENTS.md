@@ -31,6 +31,29 @@ Chapters 1–7 prepare students for MO-210, and chapters 8–15 for MO-211. Chap
 
 AI appears in one way only: when a student misses a practice task (in the Practice section at the end of every content chapter, or in the practice exams in chapters 7 and 15), the book builds a prompt the student can paste into their own AI tool to ask why their answer was wrong. The prompt includes the task as worded, what the student did, and the correct result. The book gives no other rules or guidance about AI.
 
+## Assessments: Simmy placeholders
+
+Every practice section and both practice exams will be built with **Simmy**, the author's Excel simulation tool. Simmy holds all practice data and builds the "why did I miss this?" AI prompt. Until the author teaches an assistant how to write Simmy assessments, each assessment is a placeholder block that holds everything needed to build it later:
+
+```markdown
+::: {.simmy-placeholder #ch02-practice covers="MO-210 1.1 Import data; 1.2 Navigate within workbooks"}
+**Simmy assessment goes here.** One-line description of what the assessment checks.
+
+**Starting data.** Sheet name(s), then a pipe table (or a description, for things like a text file to import).
+
+**Tasks.**
+
+1. **Task wording, as the exam would word it (result, not command).**
+   *Expected result:* what the workbook looks like when the task is done right.
+   *Objective:* the exam objective it checks.
+:::
+```
+
+- Find them all with `grep -rn "simmy-placeholder" chapters/`. The `#id` is `chNN-practice` for a chapter's Practice section, and `chNN-pNN` for each project in a practice exam.
+- `covers` lists the exam objectives the block checks, using the domain and sub-objective names from the skills outlines.
+- Task wording, starting data and expected results are the content to carry into Simmy. Don't drop any of them when converting.
+- When converting, replace the whole block with the Simmy markup and keep the `#id`.
+
 ## Conventions
 
 - Exam tasks describe the result, not the command or function name. Word practice tasks the same way.
