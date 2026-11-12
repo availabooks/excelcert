@@ -9,11 +9,21 @@
   "versions": {
     "default": {
       "chapters": [
-        {
-          "id": "coming-soon",
-          "title": "Coming Soon",
-          "filename": "1.html"
-        }
+        { "id": "taking-the-exams", "title": "Taking the Microsoft Office Specialist Exams", "filename": "1.html" },
+        { "id": "managing-workbooks-and-worksheets", "title": "Managing Workbooks and Worksheets", "filename": "2.html" },
+        { "id": "preparing-workbooks-to-print-and-share", "title": "Preparing Workbooks to Print and Share", "filename": "3.html" },
+        { "id": "formatting-cells-and-ranges", "title": "Formatting Cells and Ranges", "filename": "4.html" },
+        { "id": "table-and-formula-details", "title": "Table and Formula Details", "filename": "5.html" },
+        { "id": "chart-details", "title": "Chart Details", "filename": "6.html" },
+        { "id": "mo-210-practice-exam", "title": "MO-210 Practice Exam", "filename": "7.html" },
+        { "id": "workbook-settings-protection-and-collaboration", "title": "Workbook Settings, Protection, and Collaboration", "filename": "8.html" },
+        { "id": "advanced-data-management", "title": "Advanced Data Management", "filename": "9.html" },
+        { "id": "advanced-formulas", "title": "Advanced Formulas", "filename": "10.html" },
+        { "id": "data-analysis-and-troubleshooting", "title": "Data Analysis and Formula Troubleshooting", "filename": "11.html" },
+        { "id": "macros", "title": "Macros", "filename": "12.html" },
+        { "id": "advanced-charts", "title": "Advanced Charts", "filename": "13.html" },
+        { "id": "pivottables-and-pivotcharts", "title": "PivotTables and PivotCharts", "filename": "14.html" },
+        { "id": "mo-211-practice-exam", "title": "MO-211 Practice Exam", "filename": "15.html" }
       ]
     }
   }

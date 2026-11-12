@@ -1,42 +1,37 @@
 # AI instructions for Excel Certification Exam Prep
 
-## Start here: plan the book with the author
-
-This book is brand new. Before doing anything else, interview the author, then make a first pass at the book by creating its chapter files. Remove this section once that's done.
-
-### 1. Interview the author
-
-Ask these questions in conversation, one or two at a time, and follow up where an answer is vague. Don't guess at an answer the author hasn't given.
-
-1. **Title.** Is the title above the one they want, or a working title? Is there a subtitle?
-2. **Description.** What will the book cover? Who is it for, and what should a reader be able to do after reading it?
-3. **Chapters.** About how many chapters should it have? Do they already have a list of topics or an outline (if it's in a file, ask where)?
-4. **Class.** Will the book support a particular class? If so, which one, at what level, and how many weeks does the class run? Should the chapters map to the weeks (for example, one chapter a week, or some weeks with two)?
-5. **AI.** How should AI be used in the book? For example, as a topic the book teaches, as a recurring sidebar, as exercises where readers work with an AI tool, or not at all. Are there rules for how readers should and shouldn't use AI?
-
-Before moving on, read the answers back to the author as a short summary and ask them to confirm or correct it.
-
-### 2. Make the first pass: one file per chapter
-
-Build the book's chapter files from the interview, without writing the chapters themselves yet.
-
-- Create one file per chapter in `chapters/`, named with a two-digit number and a short slug (`01-introduction.md`, `02-market-structure.md`, ...), and delete the placeholder chapter the book started with.
-- In each file, write a summary of what that chapter will cover: its main topics in the order they'll appear, three to five draft learning objectives, where AI comes into the chapter (following the author's answer), and, if the book supports a class, which week it belongs to. Use `##` headings only for the planned sections, never a `#` heading.
-- List every chapter in `config.json` under `versions.default.chapters`, in order, each with an `id` (the file's slug, such as `"introduction"`), a `title` and a `filename` (`"1.html"`, `"2.html"`, ...). Add the `versions` key if it isn't there, and remove the placeholder chapter's entry if there is one.
-- Show the author the list of chapters and ask what to change before writing any chapter in full.
-
-### 3. Record the answers here
-
-Fill in "About this book" below from the interview, including the class and its length if there is one. Add a "How to treat AI in the book" section with the author's answer to question 5. Then delete this "Start here" section.
-
 This file is for AI assistants working on this book only. The platform's general rules for writing chapters are in `tools/system-files/authoring-chapters.md` in the monorepo (also published at https://availabooks-system.pages.dev/authoring-chapters.md), and they apply here too. Where this file and that one disagree, this file wins for this book.
 
 This file and `CLAUDE.md` are not published. The build reads only `chapters/`, `assessments/` and `images/`.
 
 ## About this book
 
-<!-- Who the book is for, what it covers, and its tone. -->
+**Title:** *Excel Certification Exam Prep*. **Subtitle:** *A Companion to Introduction to Excel*. (`config.json` has no subtitle field, so the subtitle is recorded here only.)
+
+The book is an add-on to MyEducator's *Introduction to Excel*. Students use it for self-study after they finish that book; it isn't assigned as part of a class, so chapters aren't tied to weeks. *Introduction to Excel* covers the Excel material in the students' college course. This book adds what they need to sit for two Microsoft Office Specialist exams: **MO-210, Excel Associate (Microsoft 365 Apps)**, and **MO-211, Excel Expert (Microsoft 365 Apps)**.
+
+**Assume students know Lessons 1–10 of *Introduction to Excel*** and cover only the gaps. Don't reteach what those lessons cover. Treat the rest of that book (Lessons 11–15 and Appendices A–H) as not covered. Lesson titles:
+
+1. Excel Basics
+2. Formulas and Functions (includes PMT and NPER)
+3. Boolean Logic and IF Functions
+4. Conditional and Reference Functions (includes XLOOKUP)
+5. Date, Time, and Text Functions (includes CONCAT and TEXTJOIN)
+6. Charting
+7. Working with Tables
+8. Conditional Formatting
+9. Modeling (does not include Goal Seek or Scenario Manager)
+10. Statistics
+
+Chapters 1–7 prepare students for MO-210, and chapters 8–15 for MO-211. Chapters 7 and 15 are full practice exams.
+
+**Objective sources.** The chapter plan was checked against Microsoft's MO-211 skills outline (linked from https://learn.microsoft.com/certifications/exams/mo-211) and Certiport's MO-210 objective-domain sheet (2022). Microsoft's MO-210 skills-outline link pointed to the wrong file in November 2026. Check current objectives before writing a chapter.
+
+## How to treat AI in the book
+
+AI appears in one way only: when a student misses a practice task (in the Practice section at the end of every content chapter, or in the practice exams in chapters 7 and 15), the book builds a prompt the student can paste into their own AI tool to ask why their answer was wrong. The prompt includes the task as worded, what the student did, and the correct result. The book gives no other rules or guidance about AI.
 
 ## Conventions
 
-<!-- Rules for this book: terminology, chapter structure, recurring examples, files to treat as reference, and things never to do. -->
+- Exam tasks describe the result, not the command or function name. Word practice tasks the same way.
+- Every content chapter (2–6 and 8–14) ends with a `## Practice` section of exam-style tasks on that chapter's objectives.
