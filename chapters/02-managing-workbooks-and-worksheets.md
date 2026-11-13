@@ -1,3 +1,7 @@
+---
+_$_import: simmy
+---
+
 ::: {.learning}
 Learning Objectives
 
@@ -184,69 +188,8 @@ Normally a cell shows the result of its formula. To show the formulas themselves
 
 ## Practice
 
-::: {.simmy-placeholder #ch02-practice covers="MO-210 Manage worksheets and workbooks: Import data into workbooks; Navigate within workbooks; Customize options and views"}
-**Simmy assessment goes here.** Exam-style tasks on importing data, navigation, hyperlinks, the Quick Access Toolbar, views and windows, workbook properties and showing formulas. When a student misses a task, Simmy builds the AI prompt (the task as worded, what the student did, and the correct result).
+Exam-style tasks on importing data (including From Web), navigation, hyperlinks, the Quick Access Toolbar, views, workbook properties and showing formulas. After you submit, any tasks you miss get a prompt you can paste into your own AI tool.
 
-**Starting data.** A workbook named *Ridgeview Outdoor Supply* with three sheets.
-
-*Sales* (A1:F13; row 1 is headings; a named range `Q1_Total` refers to F2:F13):
-
-| Region | Rep | Jan | Feb | Mar | Q1 Total |
-|---|---|---|---|---|---|
-| North | Alvarez | 18,400 | 17,950 | 20,100 | =SUM(C2:E2) |
-| North | Brooks | 15,200 | 16,800 | 15,900 | =SUM(C3:E3) |
-| North | Chen | 21,050 | 19,700 | 22,300 | =SUM(C4:E4) |
-| South | Diaz | 12,900 | 14,100 | 13,750 | =SUM(C5:E5) |
-| South | Evans | 16,300 | 15,850 | 17,200 | =SUM(C6:E6) |
-| South | Foster | 11,800 | 12,450 | 12,900 | =SUM(C7:E7) |
-| East | Garcia | 19,600 | 20,250 | 21,400 | =SUM(C8:E8) |
-| East | Huang | 14,750 | 13,900 | 15,300 | =SUM(C9:E9) |
-| East | Ibrahim | 17,100 | 18,300 | 18,650 | =SUM(C10:E10) |
-| West | Jensen | 22,400 | 21,800 | 23,950 | =SUM(C11:E11) |
-| West | Kowalski | 13,350 | 14,600 | 14,100 | =SUM(C12:E12) |
-| West | Lopez | 18,900 | 19,450 | 20,200 | =SUM(C13:E13) |
-
-*Notes* (A1): "Return policy reviewed by Brooks in March."
-
-*Vendors*: empty.
-
-Text file *vendors.csv* (comma-delimited, header row):
-
-```text
-VendorID,Vendor,City,Rating
-V-101,Summit Gear Co.,Denver,4.6
-V-102,Blue Ridge Textiles,Asheville,4.1
-V-103,Cascade Optics,Portland,4.8
-V-104,Prairie Packs,Omaha,3.9
-V-105,Harbor Footwear,Savannah,4.4
-```
-
-**Tasks.**
-
-1. **Import the data from the *vendors.csv* file into the *Vendors* worksheet, starting at cell A1. Keep the file's first row as column headings.**
-   *Expected result:* a table on *Vendors* starting at A1 with headings VendorID, Vendor, City, Rating and five data rows; Rating values are numbers.
-   *Objective:* Import data from text files.
-2. **Find every occurrence of the name *Brooks* in the workbook. Change the cell on the *Notes* worksheet so it reads "Return policy reviewed by Brooks-Hale in March."**
-   *Expected result:* *Notes*!A1 reads "Return policy reviewed by Brooks-Hale in March."; *Sales*!B3 is unchanged.
-   *Objective:* Search for data within a workbook.
-3. **In cell H1 of the *Sales* worksheet, insert a link to the *Q1_Total* range. Display the text *Jump to totals*.**
-   *Expected result:* *Sales*!H1 shows "Jump to totals" and is a hyperlink to the defined name `Q1_Total`.
-   *Objective:* Insert and remove hyperlinks; Navigate to named cells, ranges, or workbook elements.
-4. **On the *Sales* worksheet, ensure that the headings in row 1 and the region names in column A remain visible as you scroll.**
-   *Expected result:* panes frozen at B2 (row 1 and column A frozen).
-   *Objective:* Freeze worksheet rows and columns.
-5. **Add the *Sort Ascending* command to the Quick Access Toolbar.**
-   *Expected result:* the Quick Access Toolbar includes Sort Ascending (Sort A to Z).
-   *Objective:* Manage the Quick Access toolbar.
-6. **Set the *Title* property of the workbook to *Q1 Regional Sales* and add the tag *quarterly*.**
-   *Expected result:* Title = "Q1 Regional Sales"; Tags (Keywords) = "quarterly".
-   *Objective:* Modify built-in workbook properties.
-7. **Display the *Sales* worksheet in a view that shows where pages will break when the worksheet prints.**
-   *Expected result:* *Sales* is in Page Break Preview.
-   *Objective:* Display and modify worksheets in different views.
-8. **On the *Sales* worksheet, display the formulas instead of their results.**
-   *Expected result:* Show Formulas is on for *Sales*.
-   *Objective:* Display formulas.
-
-Simmy note: importing from an online source isn't practiced here because it needs a live web page. If Simmy can simulate the From Web Navigator, add a task that imports a named table from a page.
+::: {.simmy #ch02-practice src="https://simmy-modules.cotc.workers.dev/ch02-managing-workbooks/config.yaml" covers="MO-210 Manage worksheets and workbooks: Import data into workbooks; Navigate within workbooks; Customize options and views"}
+*The interactive Excel simulator appears here.*
 :::

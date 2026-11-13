@@ -33,28 +33,25 @@ Chapters 1–7 prepare students for MO-210, and chapters 8–15 for MO-211. Chap
 
 AI appears in one way only: when a student misses a practice task (in the Practice section at the end of every content chapter, or in the practice exams in chapters 7 and 15), the book builds a prompt the student can paste into their own AI tool to ask why their answer was wrong. The prompt includes the task as worded, what the student did, and the correct result. The book gives no other rules or guidance about AI.
 
-## Assessments: Simmy placeholders
+## Assessments: Simmy
 
-Every practice section and both practice exams will be built with **Simmy**, the author's Excel simulation tool. Simmy holds all practice data and builds the "why did I miss this?" AI prompt. Until the author teaches an assistant how to write Simmy assessments, each assessment is a placeholder block that holds everything needed to build it later:
+Practice sections and practice exams use **Simmy**, the Excel simulator. Add `_$_import: simmy` to the chapter front matter and embed a module:
 
 ```markdown
-::: {.simmy-placeholder #ch02-practice covers="MO-210 1.1 Import data; 1.2 Navigate within workbooks"}
-**Simmy assessment goes here.** One-line description of what the assessment checks.
+---
+_$_import: simmy
+---
 
-**Starting data.** Sheet name(s), then a pipe table (or a description, for things like a text file to import).
-
-**Tasks.**
-
-1. **Task wording, as the exam would word it (result, not command).**
-   *Expected result:* what the workbook looks like when the task is done right.
-   *Objective:* the exam objective it checks.
+::: {.simmy #ch02-practice src="https://simmy-modules.cotc.workers.dev/ch02-managing-workbooks/config.yaml" covers="MO-210 …"}
+*The interactive Excel simulator appears here.*
 :::
 ```
 
-- Find them all with `grep -rn "simmy-placeholder" chapters/`. The `#id` is `chNN-practice` for a chapter's Practice section, and `chNN-pNN` for each project in a practice exam.
-- `covers` lists the exam objectives the block checks, using the domain and sub-objective names from the skills outlines.
-- Task wording, starting data and expected results are the content to carry into Simmy. Don't drop any of them when converting.
-- When converting, replace the whole block with the Simmy markup and keep the `#id`.
+- Modules live in `~/myeducator/simmy/hosted-modules/<name>/`. Validate with `simmy validate`, narrate with `simmy narrate`, then `npm run publish-modules`. The chapter `src` is the published URL, e.g. `https://simmy-modules.cotc.workers.dev/<name>/config.yaml`.
+- The `#id` is `chNN-practice` for a chapter Practice section, and `chNN-pNN` for each project in a practice exam.
+- `covers` lists the exam objectives the block checks.
+- After Submit, the host shows a copyable AI prompt for any missed tasks (task wording + grader messages).
+- Chapters that are not converted yet still use `::: {.simmy-placeholder …}` with starting data and tasks. Find them with `grep -rn "simmy-placeholder" chapters/`. When converting, carry every task and expected result into the YAML and replace the placeholder with the `.simmy` embed, keeping the `#id`.
 
 ## Conventions
 
